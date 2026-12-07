@@ -12,10 +12,10 @@ Horários de cada dia:
 | Data | Case | Pasta | Feed | Stories |
 |---|---|---|---|---|
 | Ter 08/12 | Iberostar 20 anos | case-iberostar-20anos | 10 | 5 |
-| Qua 09/12 | 4º Workshop Bodas LATAM | case-workshop-latam | 10 | 5 |
-| Qui 10/12 | Palladium TV – Globe Trotters 2025 | case-palladium | 6 | 5 |
-| Sex 11/12 | AOC / Philips – Destino Certo Jamaica | case-aoc | 9 | 6 |
-| Sáb 12/12 | EMBASA – ETA Principal | case-embasa | 6 | 5 |
+| Qua 09/12 | AOC / Philips – Destino Certo Jamaica | case-aoc | 9 | 6 |
+| Qui 10/12 | EMBASA – ETA Principal | case-embasa | 6 | 5 |
+| Sex 11/12 | Palladium TV – Globe Trotters 2025 | case-palladium | 6 | 5 |
+| Sáb 12/12 | 4º Workshop Bodas LATAM | case-workshop-latam | 10 | 5 |
 | Dom 13/12 | Instituto Imbassaí – CCPA | case-imbassai | 6 | 5 |
 
 ## Legendas
