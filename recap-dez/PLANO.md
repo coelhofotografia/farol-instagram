@@ -18,4 +18,4 @@ Janela: até 30/12 de manhã (30 à tarde = réveillon, não agendar nada depois
 | 20 | 28/12 12:00 | CCPA (bloco) | pendente |
 | 21 | 28/12 19:00 | Imbassaí CCPA (editorial) | pendente |
 | 22 | 29/12 12:00 | Retratos da Convenção (editorial) | pendente |
-| 23 | 29/12 19:00 | RECAP 7 cases (bloco) | pendente |
+| 23 | — | RECAP 7 cases | CANCELADO (Silas vai postar outra arte de Recap e Feliz 2027) — NÃO agendar |
