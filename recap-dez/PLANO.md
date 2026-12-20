@@ -8,8 +8,8 @@ Janela: até 30/12 de manhã (30 à tarde = réveillon, não agendar nada depois
 | 01–10 | 18/12 17h → 22/12 19h | Convenção + 20 anos | agendados 18/12 |
 | 11 | 23/12 12:00 | JAMAICA (bloco) | agendado 19/12 |
 | 12 | 23/12 19:00 | Destino Certo Jamaica (editorial) | agendado 19/12 |
-| 13 | 24/12 12:00 | ÁGUA / Embasa (bloco) | pendente |
-| 14 | 24/12 18:00 | Boas festas | pendente |
+| 13 | 24/12 12:00 | ÁGUA / Embasa (bloco) | agendado 20/12 |
+| 14 | 24/12 18:00 | Boas festas | agendado 20/12 |
 | 15 | 25/12 19:00 | Embasa (editorial) | pendente |
 | 16 | 26/12 12:00 | NATUREZA / Palladium (bloco) | pendente |
 | 17 | 26/12 19:00 | Palladium (editorial) | pendente |
