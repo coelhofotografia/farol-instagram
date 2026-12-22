@@ -12,8 +12,8 @@ Janela: até 30/12 de manhã (30 à tarde = réveillon, não agendar nada depois
 | 14 | 24/12 18:00 | Boas festas | agendado 20/12 |
 | 15 | 25/12 19:00 | Embasa (editorial) | agendado 21/12 |
 | 16 | 26/12 12:00 | NATUREZA / Palladium (bloco) | agendado 21/12 |
-| 17 | 26/12 19:00 | Palladium (editorial) | pendente |
-| 18 | 27/12 12:00 | BODAS (bloco) | pendente |
+| 17 | 26/12 19:00 | Palladium (editorial) | agendado 22/12 |
+| 18 | 27/12 12:00 | BODAS (bloco) | agendado 22/12 |
 | 19 | 27/12 19:00 | Bodas LATAM (editorial) | pendente |
 | 20 | 28/12 12:00 | CCPA (bloco) | pendente |
 | 21 | 28/12 19:00 | Imbassaí CCPA (editorial) | pendente |
