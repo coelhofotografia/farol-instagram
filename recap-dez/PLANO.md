@@ -14,8 +14,8 @@ Janela: até 30/12 de manhã (30 à tarde = réveillon, não agendar nada depois
 | 16 | 26/12 12:00 | NATUREZA / Palladium (bloco) | agendado 21/12 |
 | 17 | 26/12 19:00 | Palladium (editorial) | agendado 22/12 |
 | 18 | 27/12 12:00 | BODAS (bloco) | agendado 22/12 |
-| 19 | 27/12 19:00 | Bodas LATAM (editorial) | pendente |
-| 20 | 28/12 12:00 | CCPA (bloco) | pendente |
+| 19 | 27/12 19:00 | Bodas LATAM (editorial) | agendado 23/12 |
+| 20 | 28/12 12:00 | CCPA (bloco) | agendado 23/12 |
 | 21 | 28/12 19:00 | Imbassaí CCPA (editorial) | pendente |
 | 22 | 29/12 12:00 | Retratos da Convenção (editorial) | pendente |
 | 23 | — | RECAP 7 cases | CANCELADO (Silas vai postar outra arte de Recap e Feliz 2027) — NÃO agendar |
