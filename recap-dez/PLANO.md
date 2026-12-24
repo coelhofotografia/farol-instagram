@@ -16,6 +16,6 @@ Janela: até 30/12 de manhã (30 à tarde = réveillon, não agendar nada depois
 | 18 | 27/12 12:00 | BODAS (bloco) | agendado 22/12 |
 | 19 | 27/12 19:00 | Bodas LATAM (editorial) | agendado 23/12 |
 | 20 | 28/12 12:00 | CCPA (bloco) | agendado 23/12 |
-| 21 | 28/12 19:00 | Imbassaí CCPA (editorial) | pendente |
-| 22 | 29/12 12:00 | Retratos da Convenção (editorial) | pendente |
+| 21 | 28/12 19:00 | Imbassaí CCPA (editorial) | agendado 24/12 |
+| 22 | 29/12 12:00 | Retratos da Convenção (editorial) | agendado 24/12 |
 | 23 | — | RECAP 7 cases | CANCELADO (Silas vai postar outra arte de Recap e Feliz 2027) — NÃO agendar |
