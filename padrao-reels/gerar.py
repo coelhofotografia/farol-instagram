@@ -15,8 +15,7 @@ body{{margin:0;background:transparent}}
 .cap{{position:absolute;border:2px solid rgba(255,244,228,.06);border-radius:999px}}
 .beam{{position:absolute;left:81px;top:170px;width:1000px;height:436px;background:linear-gradient(90deg,rgba(255,236,190,.48),rgba(255,236,190,.22) 60%,rgba(255,236,190,.08));clip-path:polygon(0 0,100% 2%,100% 100%,0 11%);opacity:.29}}"""
 def capa(t,d,l,logo):
-    return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;background:#1A1A1A;color:#FFF4E4">
-<span class="glow" style="width:1100px;height:1100px;left:-10px;top:420px;background:rgba(201,166,70,.16)"></span>
+    return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
 <span class="cap" style="left:-150px;top:420px;width:300px;height:1100px"></span><span class="cap" style="right:-150px;top:420px;width:300px;height:1100px"></span>
 <span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
@@ -30,8 +29,6 @@ def capa(t,d,l,logo):
 def moldura(t,d,l,logo):
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
 <div style="position:absolute;left:32px;top:674px;width:1016px;height:572px;border-radius:32px;box-shadow:0 0 0 2400px #1A1A1A"></div>
-<span class="glow" style="width:900px;height:500px;left:90px;top:160px;background:rgba(201,166,70,.14)"></span>
-<span class="glow" style="width:900px;height:420px;left:90px;top:1300px;background:rgba(201,166,70,.10)"></span>
 <span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center;text-align:center">
 <span class="u" style="font-size:38px;color:#FFF4E4">{TOPO}</span><img src="{logo}" style="height:150px;margin:34px 0">
@@ -51,10 +48,28 @@ async def main(kind,t,d,l,out,logo):
         pg=await b.new_page(viewport={'width':1080,'height':1920},device_scale_factor=2)
         await pg.goto('file:///tmp/padrao.html'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(300)
         await pg.screenshot(path='/tmp/padrao_2x.png',omit_background=True); await b.close()
-    im=np.asarray(Image.open('/tmp/padrao_2x.png').convert('RGBA')).astype(np.float32)
-    # dither: grão leve para não aparecer faixa no degradê
-    n=np.random.default_rng(7).normal(0,1.6,im.shape[:2])[...,None]
-    im[...,:3]=np.where(im[...,3:4]>0, im[...,:3]+n, im[...,:3])
-    Image.fromarray(np.clip(im,0,255).round().astype(np.uint8),'RGBA').save(out)
+    fg=Image.open('/tmp/padrao_2x.png').convert('RGBA')
+    W,Hh=fg.size; k=W/1080
+    yy,xx=np.mgrid[0:Hh,0:W].astype(np.float32)/k
+    # fundo e brilhos calculados em ponto flutuante (sem faixas), depois grão fino antes de virar 8 bits
+    base=np.zeros((Hh,W,3),np.float32)+np.array([26,26,26],np.float32)
+    gold=np.array([201,166,70],np.float32)
+    glows=[(540,970,560,560,.16)] if kind=="capa" else [(540,410,450,250,.14),(540,1510,450,210,.10)]
+    for cx,cy,rx,ry,al in glows:
+        d2=((xx-cx)/rx)**2+((yy-cy)/ry)**2
+        a=(al*np.exp(-d2*1.15))[...,None]
+        base=base*(1-a)+gold*a
+    if kind!="capa":
+        hole=((xx>=32)&(xx<1048)&(yy>=674)&(yy<1246))
+    rng=np.random.default_rng(7)
+    base+=rng.triangular(-1.5,0,1.5,base.shape[:2])[...,None]
+    bg=Image.fromarray(np.clip(base,0,255).round().astype(np.uint8),'RGB').convert('RGBA')
+    if kind!="capa":
+        # moldura: a janela do vídeo continua transparente
+        m=np.asarray(fg)[...,3]; inside=hole&(m<8)
+        bga=np.asarray(bg).copy(); bga[inside,3]=0; bg=Image.fromarray(bga,'RGBA')
+        # a moldura já pinta o escuro fora da janela; usa o brilho só onde o fg é o fundo liso
+    out_img=Image.alpha_composite(bg,fg) if kind=="capa" else Image.alpha_composite(bg,fg)
+    out_img.save(out)
 a=sys.argv[1:]; logo='file://'+os.path.abspath(a[5]) if len(a)>5 else F+'iberostar.png'
 asyncio.run(main(a[0],a[1],a[2],a[3],a[4],logo))
