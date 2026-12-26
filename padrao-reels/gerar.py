@@ -28,7 +28,6 @@ def capa(t,d,l,logo):
 <div style="position:absolute;left:0;right:0;top:1730px;text-align:center"><span class="mono" style="color:rgba(255,244,228,.55);font-size:17px">Cobertura audiovisual · O Farol</span></div></div>'''
 def moldura(t,d,l,logo):
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
-<div style="position:absolute;left:32px;top:674px;width:1016px;height:572px;border-radius:32px;box-shadow:0 0 0 2400px #1A1A1A"></div>
 <span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center;text-align:center">
 <span class="u" style="font-size:38px;color:#FFF4E4">{TOPO}</span><img src="{logo}" style="height:150px;margin:34px 0">
@@ -60,13 +59,15 @@ async def main(kind,t,d,l,out,logo):
         a=(al*np.exp(-d2*1.15))[...,None]
         base=base*(1-a)+gold*a
     if kind!="capa":
-        hole=((xx>=32)&(xx<1048)&(yy>=674)&(yy<1246))
+        # janela arredondada (raio 32) onde entra o vídeo
+        qx=np.clip(np.maximum(32+32-xx, xx-(1048-32)),0,None); qy=np.clip(np.maximum(674+32-yy, yy-(1246-32)),0,None)
+        hole=(xx>=32)&(xx<1048)&(yy>=674)&(yy<1246)&((qx**2+qy**2)<=32**2)
     rng=np.random.default_rng(7)
     base+=rng.triangular(-1.5,0,1.5,base.shape[:2])[...,None]
     bg=Image.fromarray(np.clip(base,0,255).round().astype(np.uint8),'RGB').convert('RGBA')
     if kind!="capa":
         # moldura: a janela do vídeo continua transparente
-        m=np.asarray(fg)[...,3]; inside=hole&(m<8)
+        inside=hole
         bga=np.asarray(bg).copy(); bga[inside,3]=0; bg=Image.fromarray(bga,'RGBA')
         # a moldura já pinta o escuro fora da janela; usa o brilho só onde o fg é o fundo liso
     out_img=Image.alpha_composite(bg,fg) if kind=="capa" else Image.alpha_composite(bg,fg)
