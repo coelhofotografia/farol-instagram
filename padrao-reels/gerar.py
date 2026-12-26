@@ -26,14 +26,19 @@ def capa(t,d,l,logo):
 <span class="mono" style="font-size:26px;letter-spacing:.3em;color:rgba(255,244,228,.8)">{d}</span>
 <span class="mono" style="font-size:20px;letter-spacing:.22em;color:rgba(255,244,228,.75);margin-top:18px">{l}</span></div>
 <div style="position:absolute;left:0;right:0;top:1730px;text-align:center"><span class="mono" style="color:rgba(255,244,228,.55);font-size:17px">Cobertura audiovisual · O Farol</span></div></div>'''
+import os
+V=os.environ.get("FORMATO")=="vertical"
+WIN=(150,460,930,1435) if V else (32,674,1048,1246)
+HT,HF,LH,LM,FT=(225,32,96,18,1485) if V else (290,38,150,34,1306)
 def moldura(t,d,l,logo):
+    X0,Y0,X1,Y1=WIN
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
 <span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
-<div style="position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center;text-align:center">
-<span class="u" style="font-size:38px;color:#FFF4E4">{TOPO}</span><img src="{logo}" style="height:150px;margin:34px 0">
-<span class="u" style="font-size:38px;color:#C9A646">{t}</span></div>
-<div style="position:absolute;left:32px;top:674px;width:1016px;height:572px;border-radius:32px;border:1.5px solid rgba(201,166,70,.55);box-sizing:border-box"></div>
-<div style="position:absolute;left:0;right:0;top:1306px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px">
+<div style="position:absolute;left:0;right:0;top:{HT}px;display:flex;flex-direction:column;align-items:center;text-align:center">
+<span class="u" style="font-size:{HF}px;color:#FFF4E4">{TOPO}</span><img src="{logo}" style="height:{LH}px;margin:{LM}px 0">
+<span class="u" style="font-size:{HF}px;color:#C9A646">{t}</span></div>
+<div style="position:absolute;left:{X0}px;top:{Y0}px;width:{X1-X0}px;height:{Y1-Y0}px;border-radius:32px;border:1.5px solid rgba(201,166,70,.55);box-sizing:border-box"></div>
+<div style="position:absolute;left:0;right:0;top:{FT}px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px">
 <span class="mono" style="font-size:24px;letter-spacing:.3em;color:rgba(255,244,228,.85)">{d}</span>
 <span class="mono" style="font-size:18px;letter-spacing:.22em;color:rgba(255,244,228,.75)">{l}</span>
 <div style="width:120px;height:2px;background:#C9A646;opacity:.6"></div>
@@ -53,15 +58,16 @@ async def main(kind,t,d,l,out,logo):
     # fundo e brilhos calculados em ponto flutuante (sem faixas), depois grão fino antes de virar 8 bits
     base=np.zeros((Hh,W,3),np.float32)+np.array([26,26,26],np.float32)
     gold=np.array([201,166,70],np.float32)
-    glows=[(540,970,560,560,.16)] if kind=="capa" else [(540,410,450,250,.14),(540,1510,450,210,.10)]
+    glows=[(540,970,560,560,.16)] if kind=="capa" else ([(540,330,420,200,.14),(540,1640,420,170,.10)] if V else [(540,410,450,250,.14),(540,1510,450,210,.10)])
     for cx,cy,rx,ry,al in glows:
         d2=((xx-cx)/rx)**2+((yy-cy)/ry)**2
         a=(al*np.exp(-d2*1.15))[...,None]
         base=base*(1-a)+gold*a
     if kind!="capa":
         # janela arredondada (raio 32) onde entra o vídeo
-        qx=np.clip(np.maximum(32+32-xx, xx-(1048-32)),0,None); qy=np.clip(np.maximum(674+32-yy, yy-(1246-32)),0,None)
-        hole=(xx>=32)&(xx<1048)&(yy>=674)&(yy<1246)&((qx**2+qy**2)<=32**2)
+        X0,Y0,X1,Y1=WIN
+        qx=np.clip(np.maximum(X0+32-xx, xx-(X1-32)),0,None); qy=np.clip(np.maximum(Y0+32-yy, yy-(Y1-32)),0,None)
+        hole=(xx>=X0)&(xx<X1)&(yy>=Y0)&(yy<Y1)&((qx**2+qy**2)<=32**2)
     rng=np.random.default_rng(7)
     base+=rng.triangular(-1.5,0,1.5,base.shape[:2])[...,None]
     bg=Image.fromarray(np.clip(base,0,255).round().astype(np.uint8),'RGB').convert('RGBA')
