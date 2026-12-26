@@ -33,7 +33,7 @@ HT,HF,LH,LM,FT=(225,32,96,18,1505) if V else (290,38,150,34,1306)
 def moldura(t,d,l,logo):
     X0,Y0,X1,Y1=WIN
     if V: return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
-<span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:240px;left:80px;height:40px">
+<span class="beam" style="top:240px;left:97px"></span><img src="{F}farol.png" style="position:absolute;top:240px;left:80px;height:40px">
 <div style="position:absolute;left:0;right:0;top:232px;display:flex;flex-direction:column;align-items:center">
 <img src="{logo}" style="height:80px"><span class="u" style="font-size:30px;color:#C9A646;margin-top:16px">{t}</span></div>
 <div style="position:absolute;left:{X0}px;top:{Y0}px;width:{X1-X0}px;height:{Y1-Y0}px;border-radius:32px;border:1.5px solid rgba(201,166,70,.55);box-sizing:border-box"></div>
