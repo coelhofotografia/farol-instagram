@@ -28,8 +28,8 @@ def capa(t,d,l,logo):
 <div style="position:absolute;left:0;right:0;top:1730px;text-align:center"><span class="mono" style="color:rgba(255,244,228,.55);font-size:17px">Cobertura audiovisual · O Farol</span></div></div>'''
 import os
 V=os.environ.get("FORMATO")=="vertical"
-WIN=(150,460,930,1435) if V else (32,674,1048,1246)
-HT,HF,LH,LM,FT=(225,32,96,18,1485) if V else (290,38,150,34,1306)
+WIN=(253,450,827,1470) if V else (32,674,1048,1246)
+HT,HF,LH,LM,FT=(225,32,96,18,1505) if V else (290,38,150,34,1306)
 def moldura(t,d,l,logo):
     X0,Y0,X1,Y1=WIN
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
