@@ -3,6 +3,7 @@ Uso: python3 gerar.py capa|moldura "TÍTULO DOURADO" "DIA 02" "Linha · de · ba
 import asyncio, sys, os, numpy as np
 from PIL import Image
 from playwright.async_api import async_playwright
+TOPO=os.environ.get('TOPO','Brasil &amp; Latam')
 H=os.path.dirname(os.path.abspath(__file__)); F='file://'+H+'/'
 CSS=f"""@font-face{{font-family:Unbounded;src:url({F}unbounded-latin-800-normal.woff2);font-weight:800}}
 @font-face{{font-family:'Space Mono';src:url({F}space-mono-latin-700-normal.woff2);font-weight:700}}
@@ -19,7 +20,7 @@ def capa(t,d,l,logo):
 <span class="cap" style="left:-150px;top:420px;width:300px;height:1100px"></span><span class="cap" style="right:-150px;top:420px;width:300px;height:1100px"></span>
 <span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-<span class="u" style="color:#FFF4E4">Brasil &amp; Latam</span>
+<span class="u" style="color:#FFF4E4">{TOPO}</span>
 <img src="{logo}" style="height:250px;margin:72px 0">
 <span class="u" style="color:#C9A646">{t}</span>
 <div style="width:120px;height:2px;background:#C9A646;margin:44px 0 40px;opacity:.6"></div>
@@ -33,7 +34,7 @@ def moldura(t,d,l,logo):
 <span class="glow" style="width:900px;height:420px;left:90px;top:1300px;background:rgba(201,166,70,.10)"></span>
 <span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center;text-align:center">
-<span class="u" style="font-size:38px;color:#FFF4E4">Brasil &amp; Latam</span><img src="{logo}" style="height:150px;margin:34px 0">
+<span class="u" style="font-size:38px;color:#FFF4E4">{TOPO}</span><img src="{logo}" style="height:150px;margin:34px 0">
 <span class="u" style="font-size:38px;color:#C9A646">{t}</span></div>
 <div style="position:absolute;left:32px;top:674px;width:1016px;height:572px;border-radius:32px;border:1.5px solid rgba(201,166,70,.55);box-sizing:border-box"></div>
 <div style="position:absolute;left:0;right:0;top:1306px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px">
