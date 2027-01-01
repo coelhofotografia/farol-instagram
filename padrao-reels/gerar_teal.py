@@ -13,13 +13,13 @@ body{{margin:0;background:transparent}}
 .u{{font:800 44px/1.08 Unbounded,sans-serif;letter-spacing:-.01em;text-transform:uppercase}}
 .glow{{position:absolute;border-radius:50%;filter:blur(120px)}}
 .cap{{position:absolute;border:2px solid rgba(255,244,228,.06);border-radius:999px}}
-.beam{{position:absolute;left:81px;top:170px;width:1000px;height:436px;background:linear-gradient(90deg,rgba(255,236,190,.48),rgba(255,236,190,.22) 60%,rgba(255,236,190,.08));clip-path:polygon(0 0,100% 2%,100% 100%,0 11%);opacity:.29}}"""
+.beam{{position:absolute;left:81px;top:170px;width:1000px;height:436px;background:linear-gradient(90deg,rgba(170,214,208,.48),rgba(170,214,208,.22) 60%,rgba(170,214,208,.08));clip-path:polygon(0 0,100% 2%,100% 100%,0 11%);opacity:.29}}"""
 def capa(t,d,l,logo):
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
 <span class="cap" style="left:-150px;top:420px;width:300px;height:1100px"></span><span class="cap" style="right:-150px;top:420px;width:300px;height:1100px"></span>
-<span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
+<span class="beam"></span><img src="{F}farol_teal.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-<span class="u" style="color:#FFF4E4">{TOPO}</span>
+{f'<span class="u" style="color:#FFF4E4">{TOPO}</span>' if TOPO else ""}
 <img src="{logo}" style="height:250px;margin:72px 0">
 <span class="u" style="color:#6FA39D">{t}</span>
 <div style="width:120px;height:2px;background:#6FA39D;margin:44px 0 40px;opacity:.6"></div>
@@ -33,13 +33,13 @@ HT,HF,LH,LM,FT=(225,32,96,18,1505) if V else (290,38,150,34,1306)
 def moldura(t,d,l,logo):
     X0,Y0,X1,Y1=WIN
     if V: return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
-<span class="beam" style="top:300px;left:137px"></span><img src="{F}farol.png" style="position:absolute;top:300px;left:120px;height:44px">
+<span class="beam" style="top:300px;left:137px"></span><img src="{F}farol_teal.png" style="position:absolute;top:300px;left:120px;height:44px">
 <div style="position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center">
 <img src="{logo}" style="height:84px"><span class="u" style="font-size:32px;color:#6FA39D;margin-top:16px">{t}</span><span class="u" style="font-size:20px;color:#FFF4E4;margin-top:12px">Imagens que <span style="color:#6FA39D">têm cheiro</span></span></div>
 <div style="position:absolute;left:{X0}px;top:{Y0}px;width:{X1-X0}px;height:{Y1-Y0}px;border-radius:32px;border:1.5px solid rgba(71,115,111,.55);box-sizing:border-box"></div>
 </div>'''
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
-<span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
+<span class="beam"></span><img src="{F}farol_teal.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;left:0;right:0;top:{HT}px;display:flex;flex-direction:column;align-items:center;text-align:center">
 <span class="u" style="font-size:{HF}px;color:#FFF4E4">{TOPO}</span><img src="{logo}" style="height:{LH}px;margin:{LM}px 0">
 <span class="u" style="font-size:{HF}px;color:#6FA39D">{t}</span></div>
@@ -55,14 +55,14 @@ async def main(kind,t,d,l,out,logo):
     open('/tmp/padrao.html','w').write(html)
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files'])
-        pg=await b.new_page(viewport={'width':1080,'height':1920},device_scale_factor=2)
+        pg=await b.new_page(viewport={'width':1080,'height':1920},device_scale_factor=3)
         await pg.goto('file:///tmp/padrao.html'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(300)
         await pg.screenshot(path='/tmp/padrao_2x.png',omit_background=True); await b.close()
     fg=Image.open('/tmp/padrao_2x.png').convert('RGBA')
     W,Hh=fg.size; k=W/1080
     yy,xx=np.mgrid[0:Hh,0:W].astype(np.float32)/k
     # fundo e brilhos calculados em ponto flutuante (sem faixas), depois grão fino antes de virar 8 bits
-    base=np.zeros((Hh,W,3),np.float32)+np.array([26,26,26],np.float32)
+    base=np.zeros((Hh,W,3),np.float32)+np.array([13,34,33],np.float32)
     gold=np.array([71,115,111],np.float32)
     glows=[(540,970,560,560,.16)] if kind=="capa" else ([(540,330,420,200,.14),(540,1640,420,170,.10)] if V else [(540,410,450,250,.14),(540,1510,450,210,.10)])
     for cx,cy,rx,ry,al in glows:
