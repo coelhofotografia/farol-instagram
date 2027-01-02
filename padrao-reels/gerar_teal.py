@@ -17,7 +17,7 @@ body{{margin:0;background:transparent}}
 def capa(t,d,l,logo):
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
 <span class="cap" style="left:-150px;top:420px;width:300px;height:1100px"></span><span class="cap" style="right:-150px;top:420px;width:300px;height:1100px"></span>
-<span class="beam"></span><img src="{F}farol_teal.png" style="position:absolute;top:170px;left:64px;height:48px">
+<span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
 {f'<span class="u" style="color:#FFF4E4">{TOPO}</span>' if TOPO else ""}
 <img src="{logo}" style="height:250px;margin:72px 0">
@@ -33,13 +33,13 @@ HT,HF,LH,LM,FT=(225,32,96,18,1505) if V else (290,38,150,34,1306)
 def moldura(t,d,l,logo):
     X0,Y0,X1,Y1=WIN
     if V: return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
-<span class="beam" style="top:300px;left:137px"></span><img src="{F}farol_teal.png" style="position:absolute;top:300px;left:120px;height:44px">
+<span class="beam" style="top:300px;left:137px"></span><img src="{F}farol.png" style="position:absolute;top:300px;left:120px;height:44px">
 <div style="position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center">
 <img src="{logo}" style="height:84px"><span class="u" style="font-size:32px;color:#6FA39D;margin-top:16px">{t}</span><span class="u" style="font-size:20px;color:#FFF4E4;margin-top:12px">Imagens que <span style="color:#6FA39D">têm cheiro</span></span></div>
 <div style="position:absolute;left:{X0}px;top:{Y0}px;width:{X1-X0}px;height:{Y1-Y0}px;border-radius:32px;border:1.5px solid rgba(71,115,111,.55);box-sizing:border-box"></div>
 </div>'''
     return f'''<div style="width:1080px;height:1920px;position:relative;overflow:hidden;color:#FFF4E4">
-<span class="beam"></span><img src="{F}farol_teal.png" style="position:absolute;top:170px;left:64px;height:48px">
+<span class="beam"></span><img src="{F}farol.png" style="position:absolute;top:170px;left:64px;height:48px">
 <div style="position:absolute;left:0;right:0;top:{HT}px;display:flex;flex-direction:column;align-items:center;text-align:center">
 <span class="u" style="font-size:{HF}px;color:#FFF4E4">{TOPO}</span><img src="{logo}" style="height:{LH}px;margin:{LM}px 0">
 <span class="u" style="font-size:{HF}px;color:#6FA39D">{t}</span></div>
